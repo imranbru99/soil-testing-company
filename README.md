@@ -1,59 +1,91 @@
-# TerraCore Soil Labs — Laravel 13 + Filament 3 Website, ERP & AI
+# TerraCore Soil Labs
 
-Production-ready SME platform for a Des Moines / Central Iowa **soil testing** firm: public marketing site, Filament admin ERP, knowledge base, and AI assistants for chat, content, automation ideas, and troubleshooting.
+Full-stack business platform for a soil testing company company — public website, Filament admin ERP, knowledge base, and AI assistants in one Laravel app.
 
 ## Features
-- 🏠 Premium public site (hero, services, about, dashboard preview, contact)
-- 🧪 Service detail pages for ag nutrients, compaction, contamination, geotech index & garden kits
-- 📰 Blog / knowledge content with seeded posts
-- 📬 Contact form that stores leads in the database
-- 💬 Floating WhatsApp button + public AI chatbot widget
-- 🗂️ Filament ERP at `/admin` (customers, jobs/samples, inventory, invoices, payments, appointments)
-- 👥 Roles: Admin, Manager, Staff
-- 📊 Reports dashboard with stats + charts
-- ⚙️ Settings page for company phone, WhatsApp, tax rate, and more
-- 🤖 Admin AI Studio (blog/descriptions, automation suggestions, troubleshooting)
-- 📚 Knowledge base: common issues, guides, admin manual, troubleshooting
-- 🌱 Realistic demo seeders for a full walkthrough
 
-## Tech Stack
-- Laravel 13
-- Filament 3
-- Livewire + Alpine.js
-- Tailwind-friendly public CSS (custom TerraCore theme)
-- MySQL or SQLite
-- Spatie Laravel Permission
-- OpenAI API with Gemini fallback keys (demo FAQ mode when keys are empty)
+### Public website
+- Marketing home with hero, services, about, and contact
+- Dedicated service pages for the soil testing company offer set
+- Blog / journal with seeded posts
+- Knowledge base (common issues, guides, admin notes, troubleshooting)
+- Contact form that saves leads to the database
+- Floating WhatsApp button
+- Public AI chatbot (FAQ-trained; live API when keys are set)
 
-## Installation
+### Admin ERP (`/admin`)
+- Customers / clients
+- Jobs / projects / orders
+- Inventory & products
+- Invoices & payments
+- Appointments / scheduling
+- Roles: Admin, Manager, Staff (Spatie Permission)
+- Reports dashboard with stats and charts
+- Company settings
+- AI Studio: content drafts, automation ideas, troubleshooting help
+- Seeded demo data for a complete walkthrough
+
+### AI
+- Public chatbot widget
+- Admin content generator
+- Automation suggestions panel
+- Troubleshooting assistant
+- OpenAI or Gemini via HTTP — FAQ demo mode when keys are empty
+
+## Technology
+
+| Layer | Stack |
+|-------|--------|
+| Backend | Laravel 13, PHP 8.3+ |
+| Admin | Filament 3 |
+| UI | Livewire, Alpine.js, Tailwind CSS |
+| Auth / roles | Spatie Laravel Permission |
+| Database | MySQL or SQLite (local demo) |
+| AI | OpenAI / Gemini REST (`App\Services\AiService`) |
+| Tooling | Composer, Vite, Artisan |
+
+## Getting started
+
 ```bash
 git clone https://github.com/imranbru99/soil-testing-company.git
 cd soil-testing-company
 composer install
-copy .env.example .env   # Windows
+cp .env.example .env
 php artisan key:generate
-# Ensure database/database.sqlite exists for SQLite demo
+# SQLite demo: create database/database.sqlite if needed
 php artisan migrate --seed
 php artisan serve
 ```
 
-Admin ERP: `http://localhost:8000/admin` — `admin@example.com` / `password`
+| Surface | URL |
+|---------|-----|
+| Public site | http://localhost:8000 |
+| Admin | http://localhost:8000/admin |
 
-Optional AI keys in `.env`: `OPENAI_API_KEY` or `GEMINI_API_KEY`.
+**Demo login:** `admin@example.com` / `password`
 
-## Screenshots / Visual Dashboard
+Optional in `.env`:
+
+```
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-1.5-flash
+```
+
+## Screenshots
+
 ![TerraCore hero](https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1400&q=80)
+
 ![TerraCore field](https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1400&q=80)
+
 ![TerraCore detail](https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1400&q=80)
+
 ![TerraCore ops](https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=1400&q=80)
 
-## Live Demo
-Placeholder — deploy to your preferred host (Forge, Vapor, shared PHP) and update this section with the public URL.
+## Live demo
 
-## SEO-optimized repo description
-```
-TerraCore Soil Labs — Laravel 13 + Filament 3 website, ERP & AI for a Des Moines soil testing laboratory (ag, construction, contamination, chatbot).
-```
+Deploy to Forge, Vapor, or any PHP 8.3+ host, then replace this section with your public URL.
 
 ---
 
@@ -72,3 +104,4 @@ Delivery Mode: Async-ready, Slack, Discord, Jira, GitHub, and production-first a
 | 📧 Direct Email | me@imrandev.bd | Send Email ↗ |
 | 🐦 X (Twitter) | @imrandev_bd | Follow ↗ |
 | 📺 YouTube Tech | @ImranDevBD | Subscribe ↗ |
+
