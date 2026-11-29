@@ -446,5 +446,7 @@ Staff: intake and field updates.',
                 ]
             );
         }
+
+        $this->call(BusinessOpsSeeder::class);
     }
 }
